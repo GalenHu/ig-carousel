@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seamless Instagram carousel maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Seamless carousel maker</h1>
+  <p>Your photos become one long white-bordered collage, cut into slides, with some photos carrying over onto the next slide. Nothing is uploaded: it all runs in your browser.</p>
+</header>
+
+<div id="bar">
+  <label>Layout
+    <select id="mode">
+      <option value="collage" selected>Seamless collage</option>
+      <option value="single">One photo per slide</option>
+    </select>
+  </label>
+  <label>Slide shape
+    <select id="shape">
+      <option value="1080x1440" selected>3:4 · 1080×1440</option>
+      <option value="1080x1350">4:5 · 1080×1350</option>
+      <option value="1080x1080">1:1 · 1080×1080</option>
+    </select>
+  </label>
+  <label>Border
+    <span class="rng"><input type="range" id="border" min="0" max="10" step="0.5" value="4"><output id="bout">4%</output></span>
+  </label>
+  <div class="grp">Colour
+    <span class="sw" id="sw">
+      <button type="button" data-c="#ffffff" style="background:#fff" aria-pressed="true" aria-label="White"></button>
+      <button type="button" data-c="#f4f1ea" style="background:#f4f1ea" aria-pressed="false" aria-label="Off-white"></button>
+      <button type="button" data-c="#000000" style="background:#000" aria-pressed="false" aria-label="Black"></button>
+      <input type="color" id="custom" value="#ffffff" aria-label="Custom colour">
+    </span>
+  </div>
+  <div class="grp" id="slidesGrp">Slides
+    <span class="step">
+      <button type="button" id="minus" aria-label="Fewer slides">−</button><b id="nOut">–</b><button type="button" id="plus" aria-label="More slides">+</button>
+      <button type="button" class="auto" id="auto" aria-pressed="true">Auto</button>
+    </span>
+  </div>
+  <label class="chk"><input type="checkbox" id="cross" checked> Photos can run<br>across slides</label>
+  <label>Export
+    <select id="scale">
+      <option value="1" selected>1080 wide</option>
+      <option value="2">2160 wide (sharper)</option>
+    </select>
+  </label>
+  <div class="go">
+    <button class="btn" id="add" type="button">Add photos</button>
+    <button class="btn" id="clear" type="button" disabled>Clear</button>
+    <button class="btn p" id="zip" type="button" disabled>Download slides (ZIP)</button>
+  </div>
+</div>
+<div id="status" role="status"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<main>
+  <div id="drop" tabindex="0" role="button" aria-label="Choose photos">
+    <div>
+      <div class="demo" aria-hidden="true"><i><s></s></i><i><s></s><u></u></i></div>
+      <b>Drop all your photos here</b>
+      <span>or click to choose · they're placed in filename order (camera order)</span>
+    </div>
+  </div>
+  <div id="work" hidden>
+    <div class="vbar">
+      <span class="seg" id="view" role="group" aria-label="Preview">
+        <button type="button" data-v="grid" aria-pressed="true">Slides</button>
+        <button type="button" data-v="strip" aria-pressed="false">Long strip</button>
+      </span>
+      <span id="nav" hidden><button class="sm" type="button" id="prev" aria-label="Previous slide">◀</button> <button class="sm" type="button" id="next" aria-label="Next slide">▶</button></span>
+    </div>
+    <div id="tiles" class="tiles"></div>
+    <div class="stage" id="stage" hidden><div id="ruler"></div><canvas id="cv" data-k="0"></canvas></div>
+    <p class="hint">Click a photo to select it. Drag a photo to reframe it. In the long strip, dashed lines show where one slide ends and the next begins. If a cut lands on a face, change the slide count or move the photo.</p>
+    <div class="grp">Order: drag thumbnails to rearrange
+      <div id="strip" class="strip" aria-label="Photo order"></div>
+    </div>
+    <div id="panel" hidden>
+      <label class="pos">Position <input type="number" id="pos" min="1" inputmode="numeric"></label>
+      <button class="sm" type="button" id="left">◀ Earlier</button>
+      <button class="sm" type="button" id="right">Later ▶</button>
+      <span class="seg" id="size" role="group" aria-label="Photo size">
+        <button type="button" data-s="auto">Auto</button>
+        <button type="button" data-s="small">Small</button>
+        <button type="button" data-s="medium">Medium</button>
+        <button type="button" data-s="large">Large</button>
+        <button type="button" data-s="page">Full page</button>
+      </span>
+      <button class="sm" type="button" id="reset">Reset framing</button>
+      <button class="sm" type="button" id="rm">Remove</button>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
